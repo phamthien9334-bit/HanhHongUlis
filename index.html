@@ -42,6 +42,10 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 .top .row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:10px}
 .logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-family:var(--f-display);font-variation-settings:"SOFT" 100;font-weight:700;font-size:1.25rem;flex:none}
 .logo small{font-family:var(--f-hand);font-weight:400;font-size:1.05rem;color:var(--sun-deep)}
+.top .logo{font-size:1.5rem;gap:10px}
+.top .logo svg{width:64px;height:64px;margin-block:-6px}
+.top .logo small{font-size:1.2rem}
+@media (max-width:520px){.top .logo{font-size:1.25rem}.top .logo svg{width:50px;height:50px}}
 .tabs{display:flex;gap:2px;list-style:none;margin:6px -4px 0;padding:4px 4px 8px;overflow-x:auto;scrollbar-width:none}
 .tabs a{display:block;padding:7px 13px;border-radius:999px;text-decoration:none;font-weight:700;font-size:.92rem;white-space:nowrap;transition:background .2s}
 .tabs a:hover{background:var(--paper-2)}
