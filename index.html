@@ -42,10 +42,10 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 .top .row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:10px}
 .logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-family:var(--f-display);font-variation-settings:"SOFT" 100;font-weight:700;font-size:1.25rem;flex:none}
 .logo small{font-family:var(--f-hand);font-weight:400;font-size:1.05rem;color:var(--sun-deep)}
-.top .logo{font-size:1.5rem;gap:10px}
-.top .logo svg{width:64px;height:64px;margin-block:-6px}
-.top .logo small{font-size:1.2rem}
-@media (max-width:520px){.top .logo{font-size:1.25rem}.top .logo svg{width:50px;height:50px}}
+.top .logo{font-size:1.8rem;gap:12px}
+.top .logo svg{width:92px;height:92px;margin-block:-10px}
+.top .logo small{font-size:1.35rem}
+@media (max-width:520px){.top .logo{font-size:1.35rem;gap:8px}.top .logo svg{width:64px;height:64px;margin-block:-6px}.top .logo small{font-size:1.1rem}}
 .tabs{display:flex;gap:2px;list-style:none;margin:6px -4px 0;padding:4px 4px 8px;overflow-x:auto;scrollbar-width:none}
 .tabs a{display:block;padding:7px 13px;border-radius:999px;text-decoration:none;font-weight:700;font-size:.92rem;white-space:nowrap;transition:background .2s}
 .tabs a:hover{background:var(--paper-2)}
@@ -326,6 +326,7 @@ form textarea:focus,form input:focus{outline:none;border-color:var(--sun-deep);b
 .tracks{display:grid;gap:6px;list-style:none;margin:0;padding:0}
 .tracks button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;font:inherit;font-weight:700;padding:9px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--card-ink);cursor:pointer;text-align:left}
 .tracks button[aria-pressed="true"]{background:var(--sun);border-color:var(--card-ink)}
+.tracks small{display:block;font-weight:600;font-size:.78rem;opacity:.75}
 .eq{display:inline-flex;gap:2px;align-items:flex-end;height:14px}
 .eq i{width:3px;background:var(--card-ink);height:30%;border-radius:2px}
 .playing-now .eq i{animation:eq .8s ease-in-out infinite}
@@ -1322,70 +1323,121 @@ const Game = (() => {
 })();
 
 /* ---------- Lofi player (Web Audio, generated live) ---------- */
+// Mỗi bài khác nhịp, hợp âm, nhạc cụ, trống và không khí để nghe ra 3 bài riêng biệt
 const TRACKS = [
-  {name:"Nắng sớm", bpm:74, chords:[[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]]},
-  {name:"Chiều thư viện", bpm:70, chords:[[57,60,64,67],[50,53,57,60],[55,59,62,65],[48,52,55,59]]},
-  {name:"Golden hour", bpm:78, chords:[[51,55,58,62],[48,51,55,58],[44,48,51,55],[46,50,53,55]]}
+  {name:"Nắng sớm", mood:"Tươi sáng · piano điện · 86 BPM", bpm:86, swing:.1, cut:3400,
+   chords:[[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,64]],
+   harm:"epiano", bass:[0,8], lead:"arp", kick:[0,7,10], snare:[4,12], snd:"snare", hat:2, rain:0, crackle:.25},
+  {name:"Chiều thư viện", mood:"Mưa nhẹ, trầm lắng · 62 BPM", bpm:62, swing:.22, cut:1300,
+   chords:[[57,60,64,67],[53,57,60,64],[50,53,57,60],[52,56,59,62]],
+   harm:"pad", bass:[0], lead:"sparse", kick:[0,10], snare:[8], snd:"brush", hat:4, rain:1, crackle:.8},
+  {name:"Golden hour", mood:"Ấm áp, nhún nhảy · 96 BPM", bpm:96, swing:0, cut:2600,
+   chords:[[51,55,58,62],[48,51,55,58],[44,48,51,55],[46,50,53,57]],
+   harm:"pluck", bass:[0,3,8,11], lead:"hook", kick:[0,4,8,12], snare:[4,12], snd:"clap", hat:"off", rain:0, crackle:.1, pump:true}
 ];
 const Music = (() => {
-  let ac, master, lp, noiseBuf, timer, cur = 0, playing = false, step = 0, nextT = 0;
+  let ac, master, lp, padBus, leadBus, delay, noiseBuf, crackleGain, rainGain, timer, cur = 0, playing = false, step = 0, nextT = 0;
   const mtof = m => 440*Math.pow(2,(m-69)/12);
+  function loopNoise(buf, dest){ const s = ac.createBufferSource(); s.buffer = buf; s.loop = true; s.connect(dest); s.start(); }
   function init(){
     ac = new (window.AudioContext || window.webkitAudioContext)();
-    master = ac.createGain(); master.gain.value = 0;
-    lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 2200;
-    lp.connect(master); master.connect(ac.destination);
-    noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+    master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
+    lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 2200; lp.connect(master);
+    padBus = ac.createGain(); padBus.connect(lp);
+    leadBus = ac.createGain(); leadBus.connect(lp);
+    delay = ac.createDelay(1.5); const fb = ac.createGain(), wet = ac.createGain();
+    fb.gain.value = .35; wet.gain.value = .28;
+    leadBus.connect(delay); delay.connect(fb).connect(delay); delay.connect(wet).connect(lp);
+    noiseBuf = ac.createBuffer(1, ac.sampleRate*2, ac.sampleRate);
     const d = noiseBuf.getChannelData(0); for(let i=0;i<d.length;i++) d[i] = Math.random()*2-1;
-    // vinyl crackle
+    // tiếng đĩa than
     const cBuf = ac.createBuffer(1, ac.sampleRate*2, ac.sampleRate), c = cBuf.getChannelData(0);
     for(let i=0;i<c.length;i++) c[i] = Math.random() < .0009 ? (Math.random()*2-1)*.6 : (Math.random()*2-1)*.008;
-    const cs = ac.createBufferSource(); cs.buffer = cBuf; cs.loop = true; const cg = ac.createGain(); cg.gain.value = .5; cs.connect(cg).connect(lp); cs.start();
+    crackleGain = ac.createGain(); crackleGain.gain.value = 0; crackleGain.connect(lp); loopNoise(cBuf, crackleGain);
+    // tiếng mưa
+    const hp = ac.createBiquadFilter(), rlp = ac.createBiquadFilter();
+    hp.type = "highpass"; hp.frequency.value = 400; rlp.type = "lowpass"; rlp.frequency.value = 1400;
+    rainGain = ac.createGain(); rainGain.gain.value = 0;
+    hp.connect(rlp).connect(rainGain).connect(master); loopNoise(noiseBuf, hp);
   }
-  function tone(freq, t, dur, type, vol){
-    const o = ac.createOscillator(), g = ac.createGain();
-    o.type = type; o.frequency.value = freq;
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + Math.min(.25, dur*.3)); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-    o.connect(g).connect(lp); o.start(t); o.stop(t + dur + .05);
+  function env(g, t, a, peak, dur){ g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + dur); }
+  function osc(type, f, t, dur, peak, a, dest){
+    const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.value = f;
+    env(g, t, a, peak, dur); o.connect(g).connect(dest); o.start(t); o.stop(t + dur + .05);
   }
+  const voice = {
+    pad:(f,t,d,v) => { osc("triangle", f, t, d, v, .45, padBus); osc("sine", f*1.004, t, d, v*.8, .6, padBus); },
+    epiano:(f,t,d,v) => { osc("sine", f, t, Math.min(d,1.6), v, .008, padBus); osc("sine", f*2, t, .45, v*.3, .005, padBus); },
+    pluck:(f,t,d,v) => {
+      const o = ac.createOscillator(), fl = ac.createBiquadFilter(), g = ac.createGain();
+      o.type = "sawtooth"; o.frequency.value = f; fl.type = "lowpass";
+      fl.frequency.setValueAtTime(2800, t); fl.frequency.exponentialRampToValueAtTime(350, t + .35);
+      env(g, t, .005, v, .6); o.connect(fl).connect(g).connect(padBus); o.start(t); o.stop(t + .7);
+    },
+    keys:(f,t,d,v) => osc("sine", f, t, d, v, .01, leadBus),
+    bell:(f,t,d,v) => { osc("triangle", f, t, d, v, .004, leadBus); osc("sine", f*3, t, d*.4, v*.18, .003, leadBus); }
+  };
   function noise(t, dur, vol, ftype, f){
     const s = ac.createBufferSource(), g = ac.createGain(), fl = ac.createBiquadFilter();
     s.buffer = noiseBuf; fl.type = ftype; fl.frequency.value = f;
     g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-    s.connect(fl).connect(g).connect(lp); s.start(t); s.stop(t + dur + .02);
+    s.connect(fl).connect(g).connect(lp); s.start(t, Math.random()); s.stop(t + dur + .02);
   }
-  function kick(t){
+  function kick(t, hi){
     const o = ac.createOscillator(), g = ac.createGain();
-    o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(42, t + .25);
+    o.frequency.setValueAtTime(hi, t); o.frequency.exponentialRampToValueAtTime(42, t + .25);
     g.gain.setValueAtTime(.5, t); g.gain.exponentialRampToValueAtTime(.0001, t + .32);
     o.connect(g).connect(lp); o.start(t); o.stop(t + .35);
   }
+  const drum = {
+    snare: t => noise(t, .18, .12, "bandpass", 1800),
+    brush: t => noise(t, .35, .06, "lowpass", 3000),
+    clap: t => [0, .012, .026].forEach(o => noise(t + o, .12, .09, "bandpass", 1300))
+  };
   function schedule(){
     const tr = TRACKS[cur], s16 = 60 / tr.bpm / 4;
     while(nextT < ac.currentTime + .25){
       const bar = Math.floor(step/16) % tr.chords.length, pos = step % 16, ch = tr.chords[bar];
-      const swing = (pos % 2) ? s16*.18 : 0, t = nextT + swing;
-      if(pos===0) ch.forEach(m => { tone(mtof(m), t, s16*16, "triangle", .035); tone(mtof(m)*1.003, t, s16*16, "sine", .03); });
-      if(pos===0 || pos===8) tone(mtof(ch[0]-12), t, s16*7, "sine", .14);
-      if(pos===0 || pos===10) kick(t);
-      if(pos===4 || pos===12) noise(t, .18, .12, "bandpass", 1800);
-      if(pos % 2 === 0) noise(t, .05, .03, "highpass", 7000);
-      if(pos % 2 === 0 && Math.random() < .3) tone(mtof(rnd(ch)+12), t, s16*3, "sine", .05);
+      const t = nextT + ((pos % 2) ? s16*tr.swing : 0);
+      if(tr.harm === "pad" && pos === 0) ch.forEach(m => voice.pad(mtof(m), t, s16*16, .035));
+      if(tr.harm === "epiano" && [0,6,10].includes(pos)) ch.forEach(m => voice.epiano(mtof(m), t, s16*6, .04));
+      if(tr.harm === "pluck" && [0,3,6,10,12].includes(pos)) ch.forEach((m,j) => voice.pluck(mtof(m), t + j*.018, 0, .028));
+      if(tr.bass.includes(pos)) osc("sine", mtof(ch[0]-12), t, s16*(tr.bpm < 70 ? 10 : 3.5), .16, .01, lp);
+      if(tr.lead === "arp" && pos % 2 === 0) voice.keys(mtof(ch[(pos/2) % 4] + 12), t, s16*2.5, .045);
+      if(tr.lead === "sparse" && [0,6,11].includes(pos) && Math.random() < .55) voice.keys(mtof(rnd(ch) + 12), t, s16*10, .06);
+      const H = {0:3, 3:2, 6:1, 8:2, 10:0};
+      if(tr.lead === "hook" && pos in H) voice.bell(mtof(ch[H[pos]] + 12), t, s16*3, .05);
+      if(tr.kick.includes(pos)){
+        kick(t, tr.pump ? 150 : 120);
+        if(tr.pump){ padBus.gain.setValueAtTime(.3, t); padBus.gain.linearRampToValueAtTime(1, t + s16*3); }
+      }
+      if(tr.snare.includes(pos)) drum[tr.snd](t);
+      if(tr.hat === "off" ? pos % 4 === 2 : pos % tr.hat === 0) noise(t, .05, tr.hat === 4 ? .02 : .03, "highpass", 7000);
       nextT += s16; step++;
     }
   }
+  function applyTrack(){
+    const tr = TRACKS[cur], now = ac.currentTime;
+    lp.frequency.setTargetAtTime(tr.cut, now, .3);
+    crackleGain.gain.setTargetAtTime(tr.crackle*.6, now, .5);
+    rainGain.gain.setTargetAtTime(tr.rain*.09, now, .8);
+    delay.delayTime.setValueAtTime(60 / tr.bpm * .75, now);
+    padBus.gain.cancelScheduledValues(now); padBus.gain.setValueAtTime(1, now);
+  }
   function play(i = cur){
     if(!ac) init();
-    if(i !== cur){ cur = i; step = 0; }
-    ac.resume(); nextT = ac.currentTime + .05;
+    if(i !== cur || !playing){ cur = i; step = 0; }
+    ac.resume(); applyTrack(); nextT = ac.currentTime + .05;
     master.gain.cancelScheduledValues(ac.currentTime);
+    master.gain.setValueAtTime(master.gain.value, ac.currentTime);
     master.gain.linearRampToValueAtTime(vol(), ac.currentTime + 1.2);
     clearInterval(timer); timer = setInterval(schedule, 60); playing = true; ui();
   }
   function stop(){
     if(!ac) return;
     playing = false; clearInterval(timer);
-    master.gain.cancelScheduledValues(ac.currentTime); master.gain.linearRampToValueAtTime(0, ac.currentTime + .4);
+    master.gain.cancelScheduledValues(ac.currentTime); master.gain.setValueAtTime(master.gain.value, ac.currentTime);
+    master.gain.linearRampToValueAtTime(0, ac.currentTime + .4);
     setTimeout(() => !playing && ac.suspend(), 500); ui();
   }
   const vol = () => ($("#vol").value/100) * .9;
@@ -1395,10 +1447,10 @@ const Music = (() => {
     $("#m-toggle").textContent = playing ? "Tạm dừng" : "Phát nhạc";
     document.querySelectorAll("#tracks button").forEach((b,i) => { b.setAttribute("aria-pressed", i===cur); b.classList.toggle("playing-now", playing && i===cur); });
   }
-  $("#tracks").innerHTML = TRACKS.map((t,i) => `<li><button type="button" data-i="${i}" aria-pressed="${i===0}"><span>${t.name}</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button></li>`).join("");
+  $("#tracks").innerHTML = TRACKS.map((t,i) => `<li><button type="button" data-i="${i}" aria-pressed="${i===0}"><span>${t.name}<small>${t.mood}</small></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button></li>`).join("");
   $("#tracks").addEventListener("click", e => { const b = e.target.closest("button"); if(b){ play(+b.dataset.i); store.set("sunsome-music","on"); } });
   $("#m-toggle").addEventListener("click", () => { if(playing){ stop(); store.set("sunsome-music","off"); } else { play(); store.set("sunsome-music","on"); } });
-  return {play, get playing(){return playing}};
+  return {play, get playing(){return playing}, get track(){return cur}};
 })();
 function openPanel(show){ $("#panel").hidden = !show; $("#disc").setAttribute("aria-expanded", show); }
 $("#disc").addEventListener("click", () => openPanel($("#panel").hidden));
