@@ -336,8 +336,10 @@ form textarea.plain{font-family:inherit;font-size:1rem;line-height:1.5;min-heigh
 #HCB_comment_box input[type=text],#HCB_comment_box textarea{width:100%;font:inherit;color:var(--card-ink);background:#fff;border:1.5px solid rgba(74,52,38,.25);border-radius:12px;padding:10px 12px;margin-bottom:10px}
 #HCB_comment_box textarea{min-height:110px;resize:vertical}
 #HCB_comment_box input:focus,#HCB_comment_box textarea:focus{outline:3px solid var(--sun);border-color:var(--sun-deep)}
-#HCB_comment_box .submit,#HCB_comment_box .btn{font:inherit;font-weight:800;border-radius:999px;padding:10px 22px;min-height:44px;border:2px solid var(--card-ink);background:var(--sun);color:var(--card-ink);cursor:pointer}
-#HCB_comment_box .hcb_file,#HCB_comment_box .hcb_file_label,#HCB_comment_box .inputfile,#HCB_comment_box .hcb-like,#HCB_comment_box .likes,#HCB_comment_box .home-desc,#HCB_comment_box .hcb_subscribe{display:none!important}
+/* !important: Html Comment Box tự chèn stylesheet riêng sau trang */
+#HCB_comment_box #hcb_submit{font:inherit!important;font-weight:800!important;width:auto!important;border-radius:999px!important;padding:10px 26px!important;min-height:44px;border:2px solid var(--card-ink)!important;background:var(--sun)!important;color:var(--card-ink)!important;cursor:pointer}
+#HCB_comment_box #hcb_submit:hover{background:var(--sun-deep)!important}
+#HCB_comment_box #hcb_file_label,#HCB_comment_box #hcb_file,#HCB_comment_box .inputfile,#HCB_comment_box .hcb-like,#HCB_comment_box .likes,#HCB_comment_box .home-desc,#HCB_comment_box .hcb_subscribe{display:none!important}
 #HCB_comment_box .comment{background:var(--card-bg);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:12px}
 #HCB_comment_box .author-name{font-weight:800}
 #HCB_comment_box .date{color:var(--ink-soft);font-size:.85rem}
@@ -1131,6 +1133,11 @@ function loadReviews(){
   };
   const s = document.createElement("script");
   s.src = "https://www.htmlcommentbox.com/jread?page=" + encodeURIComponent(hcb_user.PAGE) + "&opts=16406&num=10&ts=" + Date.now();
+  s.onload = () => {
+    const n = $("#hcb_form_name"), c = $("#hcb_form_content");
+    if(n){ n.placeholder = "Tên gọi (để trống nếu muốn ẩn danh)"; n.setAttribute("aria-label","Tên gọi"); }
+    if(c){ c.placeholder = "Bạn thấy SunSome thế nào? Viết nhận xét của bạn…"; c.setAttribute("aria-label","Nhận xét"); }
+  };
   s.onerror = () => { $("#HCB_comment_box").innerHTML = '<p class="err" style="margin:0">Không tải được khung bình luận. Hãy mở trang trên GitHub Pages hoặc kiểm tra kết nối mạng.</p>'; };
   document.head.appendChild(s);
 }
