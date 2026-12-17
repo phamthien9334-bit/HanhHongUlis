@@ -1118,6 +1118,16 @@ function route(){
 }
 
 /* ---------- Đánh giá: Html Comment Box, tải khi mở tab lần đầu ---------- */
+// shortcut: chỉ ẩn trên trang, bình luận vẫn nằm trên máy chủ HCB; xóa hẳn cần tài khoản quản lý HCB
+const HIDDEN_COMMENTS = ["17360236"];
+const BAD_WORDS = /(^|[^\p{L}])(c[ứức]t|cức|đm+|dm|đcm|dcm|vcl|vkl|vl|đéo|đếch|địt|lồn|buồi|cặc|đĩ|ngu|óc chó|chó má|fuck|shit)(?=[^\p{L}]|$)/iu;
+console.assert(BAD_WORDS.test("như cức") && BAD_WORDS.test("web vcl") && !BAD_WORDS.test("Mình thích ngủ trưa") && !BAD_WORDS.test("rất hữu ích"), "BAD_WORDS");
+function filterReviews(){
+  document.querySelectorAll("#HCB_comment_box .comment").forEach(c => {
+    const body = c.querySelector(".hcb-comment-body")?.textContent || "";
+    if(HIDDEN_COMMENTS.includes(c.id.replace("comment_","")) || BAD_WORDS.test(body)) c.remove();
+  });
+}
 let reviewsLoaded = false;
 function loadReviews(){
   if(reviewsLoaded) return; reviewsLoaded = true;
@@ -1137,6 +1147,8 @@ function loadReviews(){
     const n = $("#hcb_form_name"), c = $("#hcb_form_content");
     if(n){ n.placeholder = "Tên gọi (để trống nếu muốn ẩn danh)"; n.setAttribute("aria-label","Tên gọi"); }
     if(c){ c.placeholder = "Bạn thấy SunSome thế nào? Viết nhận xét của bạn…"; c.setAttribute("aria-label","Nhận xét"); }
+    filterReviews();
+    new MutationObserver(filterReviews).observe($("#HCB_comment_box"), {childList:true, subtree:true}); // lọc cả khi chuyển trang hay có bình luận mới
   };
   s.onerror = () => { $("#HCB_comment_box").innerHTML = '<p class="err" style="margin:0">Không tải được khung bình luận. Hãy mở trang trên GitHub Pages hoặc kiểm tra kết nối mạng.</p>'; };
   document.head.appendChild(s);
