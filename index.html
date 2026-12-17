@@ -330,6 +330,21 @@ form textarea:focus,form input:focus{outline:none;border-color:var(--sun-deep);b
 form .req{color:var(--alert)}
 form textarea.plain{font-family:inherit;font-size:1rem;line-height:1.5;min-height:96px;border:1.5px solid rgba(74,52,38,.25);border-radius:10px;padding:10px;background:#fff}
 
+/* trang đánh giá (Html Comment Box) */
+#HCB_comment_box{color:var(--card-ink);font-size:1rem}
+#HCB_comment_box h3{font-family:var(--f-display,inherit);font-size:1.4rem;margin:0 0 12px}
+#HCB_comment_box input[type=text],#HCB_comment_box textarea{width:100%;font:inherit;color:var(--card-ink);background:#fff;border:1.5px solid rgba(74,52,38,.25);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+#HCB_comment_box textarea{min-height:110px;resize:vertical}
+#HCB_comment_box input:focus,#HCB_comment_box textarea:focus{outline:3px solid var(--sun);border-color:var(--sun-deep)}
+#HCB_comment_box .submit,#HCB_comment_box .btn{font:inherit;font-weight:800;border-radius:999px;padding:10px 22px;min-height:44px;border:2px solid var(--card-ink);background:var(--sun);color:var(--card-ink);cursor:pointer}
+#HCB_comment_box .hcb_file,#HCB_comment_box .hcb_file_label,#HCB_comment_box .inputfile,#HCB_comment_box .hcb-like,#HCB_comment_box .likes,#HCB_comment_box .home-desc,#HCB_comment_box .hcb_subscribe{display:none!important}
+#HCB_comment_box .comment{background:var(--card-bg);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:12px}
+#HCB_comment_box .author-name{font-weight:800}
+#HCB_comment_box .date{color:var(--ink-soft);font-size:.85rem}
+#HCB_comment_box .hcb-comment-body{margin:6px 0;line-height:1.55}
+#HCB_comment_box a{color:var(--sun-deep);font-weight:700}
+#HCB_comment_box .hcb-icon{width:20px;height:20px;vertical-align:middle}
+
 /* trang hướng dẫn */
 .guide{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;list-style:none;padding:0;margin:0}
 .guide li{display:grid;gap:10px;align-content:start}
@@ -422,6 +437,7 @@ footer .fine{grid-column:1/-1;font-size:.85rem;color:var(--ink-soft);border-top:
         <li><a href="#game">Gấu bắt nắng</a></li>
         <li><a href="#guide">Hướng dẫn</a></li>
         <li><a href="#join">Đăng ký trải nghiệm</a></li>
+        <li><a href="#reviews">Đánh giá</a></li>
         <li><a href="#team">Đội ngũ</a></li>
         <li><a href="#faq">Hỏi đáp</a></li>
       </ul>
@@ -868,6 +884,25 @@ footer .fine{grid-column:1/-1;font-size:.85rem;color:var(--ink-soft);border-top:
   </section>
 </div>
 
+<!-- ============ ĐÁNH GIÁ ============ -->
+<div class="view" id="reviews" data-title="Đánh giá của người dùng">
+  <section class="page-head" style="--i:0;padding-bottom:48px">
+    <div class="wrap send-grid">
+      <div class="join-intro">
+        <p class="hand">Bạn thấy SunSome thế nào?</p>
+        <h1 style="font-size:clamp(2.2rem,5.5vw,3.4rem);margin:0">Đánh giá của người dùng</h1>
+        <p style="margin:0">Để lại nhận xét sau khi dùng thử SunSome. Bình luận của bạn hiện ngay cho mọi người cùng đọc và giúp nhóm làm trang tốt hơn.</p>
+        <div class="join-type"><b>Nhẹ nhàng và tử tế</b><span>Góp ý thẳng thắn nhưng tôn trọng nhau. Từ ngữ thô tục sẽ tự động bị lọc.</span></div>
+        <div class="join-type"><b>Không cần tài khoản</b><span>Chỉ cần nhập tên gọi (hoặc để trống để ẩn danh) và viết nhận xét.</span></div>
+        <div class="join-type"><b>Có thể trả lời nhau</b><span>Bấm “Trả lời” dưới một bình luận để tiếp tục cuộc trò chuyện.</span></div>
+      </div>
+      <div class="postcard notape" style="--c:var(--card-bg);transform:rotate(.4deg)">
+        <div id="HCB_comment_box"><p class="muted" style="margin:0">Đang tải bình luận…</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
 <!-- ============ ĐỘI NGŨ ============ -->
 <div class="view" id="team" data-title="Đội ngũ">
   <section class="page-head" style="--i:0">
@@ -926,6 +961,7 @@ footer .fine{grid-column:1/-1;font-size:.85rem;color:var(--ink-soft);border-top:
       <ul>
         <li><a href="#guide">Hướng dẫn sử dụng</a></li>
         <li><a href="#join">Đăng ký trải nghiệm</a></li>
+        <li><a href="#reviews">Đánh giá của người dùng</a></li>
         <li><a href="#team">Đội ngũ</a></li>
         <li><a href="#faq">Hỏi đáp</a></li>
         <li><button class="linkbtn" type="button" data-policy="privacy">Chính sách bảo mật</button></li>
@@ -1075,6 +1111,27 @@ function route(){
   observeReveals(view);
   if(view.id==="home") countUp();
   if(view.id==="game-view") Game.resize(); else Game.pause();
+  if(view.id==="reviews") loadReviews();
+}
+
+/* ---------- Đánh giá: Html Comment Box, tải khi mở tab lần đầu ---------- */
+let reviewsLoaded = false;
+function loadReviews(){
+  if(reviewsLoaded) return; reviewsLoaded = true;
+  window.hcb_user = {
+    PAGE:"ulis-sunsome-danh-gia", // cố định để mọi tab (#hash) dùng chung một danh sách bình luận
+    comments_header:"Nhận xét của bạn", name_label:"Tên gọi", content_label:"Bạn thấy SunSome thế nào?", submit:"Gửi đánh giá",
+    no_comments_msg:"Chưa có đánh giá nào. Hãy là người đầu tiên!", add:"Viết đánh giá", again:"Viết thêm đánh giá", said:"viết:",
+    showing:"Hiển thị", to:"đến", anonymous:"Ẩn danh", reply:"Trả lời", flag:"Báo cáo",
+    are_you_sure:"Báo cáo bình luận này là không phù hợp?", days_ago:"ngày trước", hours_ago:"giờ trước", minutes_ago:"phút trước", within_the_last_minute:"vừa xong",
+    msg_thankyou:"Cảm ơn bạn đã đánh giá!", msg_approval:"Bình luận sẽ hiện sau khi được duyệt.", msg_approval_required:"Cảm ơn bạn! Bình luận sẽ hiện sau khi ban dự án duyệt.",
+    err_too_frequent:"Bạn chờ vài giây rồi gửi tiếp nhé.", err_comment_empty:"Bạn chưa viết nhận xét.", err_denied:"Bình luận không được chấp nhận.",
+    err_spam:"Bình luận bị nhận diện là spam.", err_blocked:"Bình luận bị chặn.", err_unknown:"Có lỗi khi gửi, bạn thử lại sau nhé.", err_bad_html:"Bình luận chứa mã HTML không hợp lệ."
+  };
+  const s = document.createElement("script");
+  s.src = "https://www.htmlcommentbox.com/jread?page=" + encodeURIComponent(hcb_user.PAGE) + "&opts=16406&num=10&ts=" + Date.now();
+  s.onerror = () => { $("#HCB_comment_box").innerHTML = '<p class="err" style="margin:0">Không tải được khung bình luận. Hãy mở trang trên GitHub Pages hoặc kiểm tra kết nối mạng.</p>'; };
+  document.head.appendChild(s);
 }
 addEventListener("hashchange", route);
 
