@@ -45,7 +45,7 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 .top .logo{font-size:1.8rem;gap:12px}
 .top .logo svg{width:92px;height:92px;margin-block:-10px}
 .top .logo small{font-size:1.35rem}
-@media (max-width:520px){.top .logo{font-size:1.35rem;gap:8px}.top .logo svg{width:64px;height:64px;margin-block:-6px}.top .logo small{font-size:1.1rem}}
+@media (max-width:520px){.top .logo{font-size:1.35rem;gap:8px}.top .logo svg{width:64px;height:64px;margin-block:-6px}.top .logo small{font-size:1rem}}
 .tabs{display:flex;gap:2px;list-style:none;margin:6px -4px 0;padding:4px 4px 8px;overflow-x:auto;scrollbar-width:none}
 .tabs a{display:block;padding:7px 13px;border-radius:999px;text-decoration:none;font-weight:700;font-size:.92rem;white-space:nowrap;transition:background .2s}
 .tabs a:hover{background:var(--paper-2)}
@@ -314,6 +314,31 @@ form textarea:focus,form input:focus{outline:none;border-color:var(--sun-deep);b
 .seal{font-family:var(--f-hand);font-size:1.1rem;border:2px solid var(--alert);color:var(--alert);padding:4px 14px;border-radius:8px;transform:rotate(-6deg)}
 .burst{position:fixed;pointer-events:none;z-index:60;font-size:22px;animation:burst 1.1s ease-out forwards}
 @keyframes burst{to{transform:translate(var(--dx),var(--dy)) rotate(var(--dr)) scale(.6);opacity:0}}
+
+/* trang đăng ký trải nghiệm */
+.join-intro{display:grid;gap:14px;align-content:start}
+.join-type{display:grid;gap:4px;padding:16px 18px;border-radius:16px;background:var(--card-bg);border:1.5px solid var(--line);color:var(--card-ink)}
+.join-type b{font-size:1.05rem}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border:0;padding:0;margin:0}
+.seg legend{font-weight:800;font-size:.9rem;margin-bottom:6px;padding:0}
+.seg label{margin:0;display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:8px 10px;border-radius:12px;border:1.5px solid rgba(74,52,38,.25);background:#fff;cursor:pointer;font-size:.9rem;transition:background .15s,border-color .15s}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg input:checked+span{font-weight:800}
+.seg label:has(input:checked){background:var(--sun);border-color:var(--card-ink)}
+.seg label:has(input:focus-visible){outline:3px solid var(--sun-deep);outline-offset:2px}
+@media (max-width:520px){.seg{grid-template-columns:1fr}}
+form .req{color:var(--alert)}
+form textarea.plain{font-family:inherit;font-size:1rem;line-height:1.5;min-height:96px;border:1.5px solid rgba(74,52,38,.25);border-radius:10px;padding:10px;background:#fff}
+
+/* trang hướng dẫn */
+.guide{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;list-style:none;padding:0;margin:0}
+.guide li{display:grid;gap:10px;align-content:start}
+.guide ol{margin:0;padding-left:20px;display:grid;gap:4px}
+.guide .num{font-family:var(--f-hand);font-size:1.3rem;color:var(--sun-deep)}
+.tour{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;width:min(560px,calc(100% - 32px));display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:18px;background:var(--card-ink);color:#FFF9EF;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.tour p{margin:0;flex:1;font-weight:600}
+.tour small{display:block;opacity:.7;font-weight:700}
+.tour-on .tour{animation:rise .35s ease}
 .linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--sun-deep);text-align:left}
 
 /* music player */
@@ -383,7 +408,7 @@ footer .fine{grid-column:1/-1;font-size:.85rem;color:var(--ink-soft);border-top:
     <div class="row">
       <a class="logo" href="#home" aria-label="ULIS SunSome, về trang chủ">
         <svg width="34" height="34" aria-hidden="true"><use href="#sun"/></svg>
-        <span>ULIS SunSome <small>Little joys</small></span>
+        <span>ULIS SunSome <small>A little sun goes a long way</small></span>
       </a>
       <a class="btn sm cta-mini" href="#send">Share a little sunshine</a>
     </div>
@@ -395,6 +420,8 @@ footer .fine{grid-column:1/-1;font-size:.85rem;color:var(--ink-soft);border-top:
         <li><a href="#jar">Sunshine Jar</a></li>
         <li><a href="#send">Gửi nắng</a></li>
         <li><a href="#game">Gấu bắt nắng</a></li>
+        <li><a href="#guide">Hướng dẫn</a></li>
+        <li><a href="#join">Đăng ký trải nghiệm</a></li>
         <li><a href="#team">Đội ngũ</a></li>
         <li><a href="#faq">Hỏi đáp</a></li>
       </ul>
@@ -416,7 +443,7 @@ footer .fine{grid-column:1/-1;font-size:.85rem;color:var(--ink-soft);border-top:
     </div>
     <div class="wrap">
       <div>
-        <p class="hand">Sổ lưu niệm số của sinh viên ULIS ✶</p>
+        <p class="hand">A little sun goes a long way ✶</p>
         <h1>Mỗi ngày một <em>tia nắng nhỏ</em>, ngay trong cộng đồng ULIS</h1>
         <p class="lede">SunSome giúp bạn đổi tâm trạng trong một phút: rút một câu chuyện tích cực từ bạn bè cùng trường, hoặc gửi đi lời nhắn tử tế của riêng mình. Không cần tài khoản, không có lượt thích, mọi nội dung đều được đọc trước khi lên tường.</p>
         <div class="ctas">
@@ -707,29 +734,9 @@ footer .fine{grid-column:1/-1;font-size:.85rem;color:var(--ink-soft);border-top:
       <div class="sec-head" style="margin:0">
         <p class="hand">Muốn giữ nắng cùng chúng mình?</p>
         <h2 id="vol-h">Tham gia ban dự án</h2>
-        <p>SunSome cần thêm các bạn đọc duyệt, viết nội dung, vẽ sticker và lan tỏa trên các kênh của khoa. Hãy để lại liên hệ, ban dự án sẽ nhắn cho bạn trong tuần.</p>
+        <p>SunSome cần thêm các bạn dùng thử, đọc duyệt lời nhắn và góp ý cho dự án. Điền biểu mẫu ở trang Đăng ký trải nghiệm, ban dự án sẽ nhắn cho bạn trong tuần.</p>
       </div>
-      <div>
-        <form class="postcard alt" id="vol-form" novalidate>
-          <div class="row2">
-            <div><label for="v-name">Tên gọi</label><input id="v-name" autocomplete="name" maxlength="60" required></div>
-            <div><label for="v-mail">Email</label><input id="v-mail" type="email" autocomplete="email" maxlength="80" required></div>
-          </div>
-          <div class="row2">
-            <div><label for="v-fac">Khoa</label><input id="v-fac" maxlength="60" placeholder="VD: Ngôn ngữ và Văn hóa Anh"></div>
-            <div><label for="v-role">Muốn tham gia</label>
-              <select id="v-role"><option>Đọc duyệt lời nhắn</option><option>Viết nội dung</option><option>Thiết kế, vẽ sticker</option><option>Truyền thông</option><option>Phát triển web</option></select></div>
-          </div>
-          <label class="consent"><input type="checkbox" id="v-agree"> Mình đồng ý để ban dự án dùng email này chỉ để liên hệ về việc tham gia.</label>
-          <p class="err" id="v-err" role="alert" hidden></p>
-          <div><button class="btn" type="submit">Đăng ký tham gia</button></div>
-        </form>
-        <div class="postcard thanks" id="v-thanks" hidden tabindex="-1" style="--c:var(--lav)">
-          <span class="seal">Đã nhận</span>
-          <h3 style="margin:0">Cảm ơn bạn!</h3>
-          <p>Ban dự án sẽ liên hệ với bạn qua email trong vòng 7 ngày.</p>
-        </div>
-      </div>
+      <div><a class="btn" href="#join">Đến trang Đăng ký trải nghiệm</a></div>
     </div>
   </section>
 </div>
@@ -776,6 +783,91 @@ footer .fine{grid-column:1/-1;font-size:.85rem;color:var(--ink-soft);border-top:
   </section>
 </div>
 
+<!-- ============ HƯỚNG DẪN ============ -->
+<div class="view" id="guide" data-title="Hướng dẫn sử dụng">
+  <section class="page-head" style="--i:0">
+    <div class="wrap sec-head" style="margin-bottom:0">
+      <p class="hand">Lần đầu ghé SunSome?</p>
+      <h1>Hướng dẫn sử dụng</h1>
+      <p>Bấm “Xem demo” để trang tự đi qua từng tính năng và bấm thử giúp bạn, hoặc đọc các bước bên dưới rồi tự thử.</p>
+      <div><button class="btn" id="tour-start" type="button">▶ Xem demo tự động</button></div>
+    </div>
+  </section>
+  <section style="--i:1;padding-top:40px">
+    <div class="wrap">
+      <ul class="guide">
+        <li class="postcard notape" style="--c:var(--butter)"><span class="num">Bước 1</span><h3 style="margin:0">Give me a little joy</h3>
+          <ol><li>Chọn tâm trạng của bạn (không bắt buộc).</li><li>Bấm “Give me a little joy”.</li><li>Đọc tấm postcard, bấm “Another little joy” để rút tấm khác.</li></ol>
+          <a class="btn sm ghost" href="#joy">Thử ngay</a></li>
+        <li class="postcard notape" style="--c:var(--lav)"><span class="num">Bước 2</span><h3 style="margin:0">Wall of Kindness</h3>
+          <ol><li>Chọn một chủ đề để lọc lời nhắn.</li><li>Lướt đọc những câu chuyện tích cực của sinh viên ULIS.</li></ol>
+          <a class="btn sm ghost" href="#wall">Thử ngay</a></li>
+        <li class="postcard notape" style="--c:var(--sage)"><span class="num">Bước 3</span><h3 style="margin:0">Sunshine Jar</h3>
+          <ol><li>Chạm vào chiếc lọ.</li><li>Một mảnh giấy với lời nhắn nhỏ sẽ bay ra.</li></ol>
+          <a class="btn sm ghost" href="#jar">Thử ngay</a></li>
+        <li class="postcard notape" style="--c:var(--peach)"><span class="num">Bước 4</span><h3 style="margin:0">Gửi nắng</h3>
+          <ol><li>Viết lời nhắn ẩn danh (tối đa 300 ký tự).</li><li>Chọn chủ đề rồi bấm gửi.</li><li>Ban dự án đọc duyệt trước khi lời nhắn lên tường.</li></ol>
+          <a class="btn sm ghost" href="#send">Thử ngay</a></li>
+        <li class="postcard notape" style="--c:var(--sky)"><span class="num">Bước 5</span><h3 style="margin:0">Gấu bắt nắng</h3>
+          <ol><li>Bấm “Bắt đầu”.</li><li>Di chuyển gấu bằng phím ← → hoặc kéo, chạm trên điện thoại.</li><li>Hứng nắng và trái tim trong 45 giây.</li></ol>
+          <a class="btn sm ghost" href="#game">Thử ngay</a></li>
+        <li class="postcard notape" style="--c:var(--card-bg)"><span class="num">Bước 6</span><h3 style="margin:0">Góc nhạc lofi</h3>
+          <ol><li>Bấm nút đĩa nhạc ở góc dưới màn hình.</li><li>Chọn một trong 3 bài, chỉnh âm lượng tùy ý.</li></ol>
+          <a class="btn sm ghost" href="#music">Thử ngay</a></li>
+      </ul>
+    </div>
+  </section>
+</div>
+<div class="tour" id="tour" role="status" hidden>
+  <p><small id="tour-step"></small><span id="tour-say"></span></p>
+  <button class="btn sm" id="tour-stop" type="button">Dừng</button>
+</div>
+
+<!-- ============ ĐĂNG KÝ TRẢI NGHIỆM ============ -->
+<div class="view" id="join" data-title="Đăng ký trải nghiệm">
+  <section class="page-head" style="--i:0;padding-bottom:48px">
+    <div class="wrap send-grid">
+      <div class="join-intro">
+        <p class="hand">Cùng giữ nắng nhé!</p>
+        <h1 style="font-size:clamp(2.2rem,5.5vw,3.4rem);margin:0">Tham gia cùng SunSome</h1>
+        <p style="margin:0">Biểu mẫu này dành riêng cho việc đăng ký trải nghiệm SunSome, trở thành cộng tác viên kiểm duyệt hoặc gửi góp ý cho dự án, tách biệt với mục gửi lời nhắn.</p>
+        <div class="join-type"><b>Trải nghiệm dùng thử</b><span>Dùng thử các tính năng của SunSome và chia sẻ cảm nhận sau một tuần.</span></div>
+        <div class="join-type"><b>Cộng tác viên kiểm duyệt</b><span>Cùng ban dự án đọc duyệt lời nhắn, viết nội dung và lan tỏa SunSome trong khoa.</span></div>
+        <div class="join-type"><b>Đóng góp ý kiến</b><span>Gửi ý tưởng, góp ý về giao diện và tính năng để SunSome tốt hơn.</span></div>
+      </div>
+      <div>
+        <form class="postcard" id="join-form" novalidate>
+          <fieldset class="seg">
+            <legend>Hình thức tham gia <span class="req">*</span></legend>
+            <label><input type="radio" name="j-type" value="Trải nghiệm dùng thử" checked><span>Trải nghiệm dùng thử</span></label>
+            <label><input type="radio" name="j-type" value="Cộng tác viên kiểm duyệt"><span>Cộng tác viên kiểm duyệt</span></label>
+            <label><input type="radio" name="j-type" value="Đóng góp ý kiến"><span>Đóng góp ý kiến</span></label>
+          </fieldset>
+          <div class="row2">
+            <div><label for="j-name">Họ và tên <span class="req">*</span></label><input id="j-name" autocomplete="name" maxlength="60" placeholder="Nguyễn Thị Hồng Hạnh" required></div>
+            <div><label for="j-id">MSSV <span class="req">*</span></label><input id="j-id" inputmode="numeric" maxlength="8" placeholder="25040639" required></div>
+          </div>
+          <div class="row2">
+            <div><label for="j-mail">Email <span class="req">*</span></label><input id="j-mail" type="email" autocomplete="email" maxlength="80" placeholder="hanh@vnu.edu.vn" required></div>
+            <div><label for="j-phone">Số điện thoại <span class="req">*</span></label><input id="j-phone" type="tel" autocomplete="tel" maxlength="12" placeholder="0962347251" required></div>
+          </div>
+          <div><label for="j-note">Lời nhắn thêm (tùy chọn)</label><textarea id="j-note" class="plain" maxlength="500" placeholder="Chia sẻ khung giờ bạn rảnh hoặc mong muốn đóng góp cho dự án…"></textarea></div>
+          <label class="consent"><input type="checkbox" id="j-agree"> Mình đồng ý để ban dự án dùng thông tin này chỉ để liên hệ về việc tham gia.</label>
+          <p class="err" id="j-err" role="alert" hidden></p>
+          <div><button class="btn" type="submit">Gửi đăng ký tham gia</button></div>
+          <p class="muted" style="margin:0;font-size:.88rem">Khi bấm gửi, ứng dụng email của bạn sẽ mở sẵn thư đăng ký gửi về email nhóm SunSome. Bạn chỉ cần bấm Gửi trong thư.</p>
+        </form>
+        <div class="postcard thanks" id="j-thanks" hidden tabindex="-1" style="--c:var(--lav)">
+          <span class="seal">Đã nhận</span>
+          <h3 style="margin:0">Cảm ơn bạn!</h3>
+          <p>Nếu ứng dụng email chưa mở, hãy gửi thông tin về <a href="mailto:honghanh27082k7@gmail.com">honghanh27082k7@gmail.com</a>. Ban dự án sẽ liên hệ trong vòng 7 ngày.</p>
+          <button class="btn ghost" type="button" id="j-more">Đăng ký thêm</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
 <!-- ============ ĐỘI NGŨ ============ -->
 <div class="view" id="team" data-title="Đội ngũ">
   <section class="page-head" style="--i:0">
@@ -815,6 +907,7 @@ footer .fine{grid-column:1/-1;font-size:.85rem;color:var(--ink-soft);border-top:
   <div class="wrap">
     <div style="display:grid;gap:12px">
       <span class="logo"><svg width="34" height="34" aria-hidden="true"><use href="#sun"/></svg> ULIS SunSome</span>
+      <p class="hand" style="margin:0">A little sun goes a long way</p>
       <p class="muted" style="max-width:34em">Dự án của sinh viên Trường Đại học Ngoại ngữ, ĐHQG Hà Nội, lưu giữ những điều tốt đẹp nhỏ bé trong đời sống thường ngày. SunSome không phải dịch vụ tư vấn hay điều trị tâm lý.</p>
       <p class="hand">Hôm nay bạn đã thấy tia nắng nào chưa?</p>
     </div>
@@ -831,6 +924,8 @@ footer .fine{grid-column:1/-1;font-size:.85rem;color:var(--ink-soft);border-top:
     <div>
       <h4>Dự án</h4>
       <ul>
+        <li><a href="#guide">Hướng dẫn sử dụng</a></li>
+        <li><a href="#join">Đăng ký trải nghiệm</a></li>
         <li><a href="#team">Đội ngũ</a></li>
         <li><a href="#faq">Hỏi đáp</a></li>
         <li><button class="linkbtn" type="button" data-policy="privacy">Chính sách bảo mật</button></li>
@@ -1184,18 +1279,64 @@ form.addEventListener("submit", e => {
 $("#send-more").addEventListener("click", () => {
   form.reset(); $("#count").textContent = 0; $("#thanks").hidden = true; form.hidden = false; msg.focus();
 });
-$("#vol-form").addEventListener("submit", e => {
+/* ---------- Đăng ký trải nghiệm ---------- */
+function checkJoin(d){
+  if(!d.name) return "Hãy cho chúng mình biết họ và tên của bạn.";
+  if(!/^\d{8}$/.test(d.id)) return "MSSV gồm 8 chữ số, ví dụ: 25040639.";
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.mail)) return "Email chưa đúng định dạng, ví dụ: ten@vnu.edu.vn.";
+  if(!/^0\d{9}$/.test(d.phone.replace(/[\s.]/g,""))) return "Số điện thoại gồm 10 chữ số, bắt đầu bằng 0.";
+  if(!d.agree) return "Hãy đánh dấu đồng ý để ban dự án được liên hệ với bạn.";
+  return "";
+}
+console.assert(checkJoin({name:"A",id:"25040639",mail:"a@b.vn",phone:"0962 347 251",agree:true})==="" && checkJoin({name:"A",id:"2504",mail:"a@b.vn",phone:"0962347251",agree:true})!=="" && checkJoin({name:"A",id:"25040639",mail:"a@b.vn",phone:"962347251",agree:true})!=="", "checkJoin");
+$("#join-form").addEventListener("submit", e => {
   e.preventDefault();
-  const name = $("#v-name").value.trim(), mail = $("#v-mail").value.trim();
-  let p = "";
-  if(!name) p = "Hãy cho chúng mình biết tên gọi của bạn.";
-  else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) p = "Email chưa đúng định dạng, ví dụ: ten@gmail.com.";
-  else if(!$("#v-agree").checked) p = "Hãy đánh dấu đồng ý để ban dự án được liên hệ với bạn.";
-  $("#v-err").hidden = !p; $("#v-err").textContent = p;
+  const d = {type:e.target.querySelector("[name=j-type]:checked").value, name:$("#j-name").value.trim(), id:$("#j-id").value.trim(),
+    mail:$("#j-mail").value.trim(), phone:$("#j-phone").value.trim(), note:$("#j-note").value.trim(), agree:$("#j-agree").checked};
+  const p = checkJoin(d);
+  $("#j-err").hidden = !p; $("#j-err").textContent = p;
   if(p) return;
+  const body = `Hình thức: ${d.type}\nHọ và tên: ${d.name}\nMSSV: ${d.id}\nEmail: ${d.mail}\nSố điện thoại: ${d.phone}\nLời nhắn: ${d.note || "(không có)"}`;
+  location.href = "mailto:honghanh27082k7@gmail.com?subject=" + encodeURIComponent("[SunSome] Đăng ký " + d.type + " - " + d.name) + "&body=" + encodeURIComponent(body);
   burst(e.target.querySelector("[type=submit]"));
-  e.target.hidden = true; $("#v-thanks").hidden = false; $("#v-thanks").focus();
+  e.target.hidden = true; $("#j-thanks").hidden = false; $("#j-thanks").focus();
 });
+$("#j-more").addEventListener("click", () => { $("#join-form").reset(); $("#j-thanks").hidden = true; $("#join-form").hidden = false; $("#j-name").focus(); });
+
+/* ---------- Demo tự động trên trang Hướng dẫn ---------- */
+const Tour = (() => {
+  const steps = [
+    {go:"#home", say:"Trang chủ giới thiệu SunSome và các tính năng chính."},
+    {go:"#joy", say:"Little Joy: bấm nút để rút ngẫu nhiên một tấm postcard tích cực.", act:() => $("#joy-btn").click()},
+    {go:"#wall", say:"Wall of Kindness: chọn chủ đề để lọc lời nhắn.", act:() => $("#cats .chip:nth-child(2)")?.click()},
+    {go:"#jar", say:"Sunshine Jar: chạm vào lọ để rút một mảnh giấy.", act:() => $("#jar-btn").click()},
+    {go:"#send", say:"Gửi nắng: viết lời nhắn ẩn danh, ban dự án duyệt trước khi đăng.", act:() => typeIn($("#msg"), "Cảm ơn bạn đã cho mình mượn ô hôm trời mưa!")},
+    {go:"#game", say:"Gấu bắt nắng: bấm Bắt đầu và hứng nắng trong 45 giây."},
+    {go:"#join", say:"Đăng ký trải nghiệm: để lại thông tin để tham gia cùng SunSome."},
+    {go:"#guide", say:"Hết demo! Giờ bạn hãy tự thử từng tính năng nhé."}
+  ];
+  let i = 0, timers = [];
+  function typeIn(el, text){
+    el.value = "";
+    [...text].forEach((ch, k) => timers.push(setTimeout(() => { el.value += ch; el.dispatchEvent(new Event("input")); }, 40*k)));
+  }
+  function show(){
+    const s = steps[i];
+    location.hash = s.go;
+    $("#tour-step").textContent = `Demo ${i+1}/${steps.length}`;
+    $("#tour-say").textContent = s.say;
+    if(s.act) timers.push(setTimeout(s.act, 900));
+    if(++i < steps.length) timers.push(setTimeout(show, 5000)); else timers.push(setTimeout(stop, 4000));
+  }
+  function stop(){
+    timers.forEach(clearTimeout); timers = [];
+    $("#tour").hidden = true; document.body.classList.remove("tour-on");
+    if($("#msg").value.startsWith("Cảm ơn bạn đã cho mình mượn ô")){ $("#msg").value = ""; $("#msg").dispatchEvent(new Event("input")); }
+  }
+  $("#tour-start").addEventListener("click", () => { stop(); i = 0; $("#tour").hidden = false; document.body.classList.add("tour-on"); show(); });
+  $("#tour-stop").addEventListener("click", stop);
+  return {stop};
+})();
 document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {
   const el = document.getElementById(b.dataset.copy), txt = el.getAttribute("href").replace(/^(mailto|tel):/,"");
   try { await navigator.clipboard.writeText(txt); b.textContent = "Đã chép"; }
